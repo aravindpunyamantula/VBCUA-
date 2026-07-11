@@ -1,0 +1,93 @@
+{
+  "machine_learning": {
+    "concept_name": "Machine Learning",
+    "reference_text": "Machine learning is a subset of artificial intelligence that involves training statistical models and algorithms on historical data. By analyzing this training data, the models learn patterns and relationships without being explicitly programmed. These models are then used to make predictions, classifications, or decisions on new, unseen data. Key branches of machine learning include supervised learning (where training data includes labels), unsupervised learning (where the model finds hidden structures in unlabeled data), and reinforcement learning (where agents learn through trial and error using rewards and penalties).",
+    "key_points": [
+      "Subset of Artificial Intelligence (AI)",
+      "Training algorithms/models on data to learn patterns",
+      "No explicit programming / learns from data",
+      "Making predictions or decisions on unseen data",
+      "Supervised, unsupervised, or reinforcement learning branches"
+    ]
+  },
+  "cloud_computing": {
+    "concept_name": "Cloud Computing",
+    "reference_text": "Cloud computing is the on-demand delivery of computing services\u2014including servers, storage, databases, networking, software, and analytics\u2014over the internet. Instead of buying and maintaining physical data centers and servers, organizations rent access to resource capacity from cloud providers like AWS, Microsoft Azure, or Google Cloud Platform. Cloud computing operates on a pay-as-you-go pricing model, which lowers capital expenditures, increases scalability, and speeds up innovation. Key service models are Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS), and deployment models can be public, private, or hybrid clouds.",
+    "key_points": [
+      "On-demand delivery of computing services over the internet",
+      "Rent resources instead of owning physical servers/data centers",
+      "Pay-as-you-go pricing model",
+      "Service models: IaaS, PaaS, SaaS",
+      "Deployment models: Public, Private, and Hybrid clouds"
+    ]
+  },
+  "database_normalization": {
+    "concept_name": "Database Normalization",
+    "reference_text": "Database normalization is the systematic process of structuring a relational database schema to reduce data redundancy and improve data integrity. The process involves dividing database tables into smaller, well-structured tables and defining relationships between them using primary and foreign keys. This prevents data anomalies, such as insertion, update, and deletion anomalies. Normalization follows a series of guidelines called normal forms. The most common normal forms are First Normal Form (1NF, ensuring atomic values and no repeating groups), Second Normal Form (2NF, removing partial dependencies), and Third Normal Form (3NF, removing transitive dependencies).",
+    "key_points": [
+      "Systematic database design to reduce data redundancy",
+      "Improving data integrity and preventing anomalies (insert/update/delete)",
+      "Dividing tables into smaller ones and establishing relationships",
+      "Normal forms (1NF, 2NF, 3NF)",
+      "Eliminating partial and transitive dependencies"
+    ]
+  },
+  "docker": {
+    "concept_name": "Docker",
+    "reference_text": "Docker is an open\u2011source platform that automates the deployment, scaling, and management of applications within lightweight, portable containers. A Docker container bundles an application\u2019s code, runtime, system tools, libraries, and configuration files into a single immutable image, ensuring that the software runs consistently across disparate environments\u2014from a developer\u2019s laptop to production servers and cloud infrastructures. Docker builds on operating\u2011system level virtualization, leveraging Linux kernel features such as namespaces for isolation and cgroups for resource quota enforcement, thereby providing process isolation without the overhead of a full virtual machine.\n\nThe Docker ecosystem comprises several core components: the Docker Engine (a client\u2011server application that builds, runs, and distributes containers), Dockerfile (a declarative script that defines the steps to assemble an image), and Docker Hub or private registries (repositories for storing and sharing images). By employing a layered image filesystem (typically using the UnionFS algorithm), Docker enables efficient reuse of common base layers, reducing storage consumption and accelerating image distribution. Integration with orchestration tools such as Docker Swarm or Kubernetes extends Docker\u2019s capabilities to multi\u2011host scheduling, service discovery, load balancing, and automated rollouts, making it a foundational technology for modern microservices architectures and DevOps pipelines.",
+    "key_points": [
+      "Containerization and OS\u2011level virtualization using namespaces and cgroups",
+      "Docker images, Dockerfiles, and layered UnionFS filesystem",
+      "Docker Engine client\u2011server architecture and image registries (Docker Hub, private registries)",
+      "Resource isolation, immutability, and reproducibility of environments",
+      "Integration with orchestration platforms (Docker Swarm, Kubernetes) for scaling and service management"
+    ]
+  },
+  "sql": {
+    "concept_name": "SQL",
+    "reference_text": "SQL, or Structured Query Language, is a programming language designed for managing and manipulating data stored in relational database management systems (RDBMS). It is a standard language for accessing, managing, and modifying data in relational databases. SQL is used to perform various operations such as creating and modifying database structures, inserting, updating, and deleting data, as well as querying data. The language is composed of a variety of commands, including SELECT, INSERT, UPDATE, DELETE, CREATE, and DROP, among others. SQL is an essential tool for database administrators, developers, and analysts, as it enables them to efficiently manage and analyze large datasets. The language supports various data types, including integers, strings, dates, and timestamps, and it provides a range of functions for performing calculations, aggregations, and string manipulations.",
+    "key_points": [
+      "Data Definition Language (DDL) commands, such as CREATE and DROP",
+      "Data Manipulation Language (DML) commands, such as INSERT, UPDATE, and DELETE",
+      "Data Query Language (DQL) commands, such as SELECT",
+      "Join operations, including INNER JOIN, LEFT JOIN, and RIGHT JOIN",
+      "Subqueries and nested queries",
+      "Indexing and optimization techniques for improving query performance"
+    ]
+  },
+  "java": {
+    "concept_name": "Java",
+    "reference_text": "Java is a high-level, object-oriented programming language developed by Sun Microsystems, which is now owned by Oracle Corporation. It was first released in 1995 and has since become one of the most popular programming languages in the world. Java is known for its platform independence, meaning that Java code can run on any device that has a Java Virtual Machine (JVM) installed, making it a versatile language for developing a wide range of applications, from mobile and web applications to enterprise software and desktop applications. Java's syntax is based on C++ but is simpler and more intuitive, with a focus on readability and ease of use. Java also has a vast ecosystem of libraries and frameworks that make it easy to develop complex applications quickly and efficiently.",
+    "key_points": [
+      "Platform independence through the Java Virtual Machine (JVM)",
+      "Object-oriented programming paradigm with encapsulation, inheritance, and polymorphism",
+      "Statically-typed language with compile-time type checking",
+      "Robust security features through memory management and data type checking",
+      "Extensive libraries and frameworks for web development, database access, and GUI development"
+    ]
+  },
+  "django": {
+    "concept_name": "Django",
+    "reference_text": "One of the key benefits of using Django is its rapid development capabilities. The framework includes a number of tools and features that make it easy to quickly build and test web applications. For example, Django includes a built-in development server that allows developers to see changes to their application in real-time, and a robust set of testing tools that make it easy to write and run unit tests. Additionally, Django has a large and active ecosystem of third-party libraries and tools, which can be used to extend the framework and add new functionality to applications.",
+    "key_points": [
+      "Model-View-Template (MVT) pattern",
+      "Object-Relational Mapping (ORM) system",
+      "Authentication and authorization",
+      "Templating engine",
+      "Admin interface",
+      "RESTful API tools"
+    ]
+  },
+  "software_engineering": {
+    "concept_name": "Software Engineering",
+    "reference_text": "Software engineering is a systematic approach to the development, operation, and maintenance of software systems. It encompasses a broad range of activities, including requirements gathering, design, implementation, testing, deployment, and maintenance. Software engineering aims to produce high-quality software that meets the needs of its users and stakeholders while being efficient, reliable, and maintainable. The field of software engineering has evolved over the years, influenced by various methodologies, tools, and technologies, such as agile development, object-oriented programming, and cloud computing. Effective software engineering involves a combination of technical skills, management practices, and interpersonal communication to ensure that software projects are completed on time, within budget, and to the required standards.",
+    "key_points": [
+      "Software Development Life Cycle (SDLC)",
+      "Agile Methodologies",
+      "Object-Oriented Design and Programming",
+      "Requirements Gathering and Management",
+      "Software Testing and Quality Assurance",
+      "Version Control Systems"
+    ]
+  }
+}
