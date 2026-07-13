@@ -1,3 +1,4 @@
+# Refactored pause detection on July 13
 import os
 import numpy as np
 import librosa
