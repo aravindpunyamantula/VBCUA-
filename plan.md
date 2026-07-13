@@ -1,3 +1,4 @@
+# Checklist updated July 13
 # Project Plan: Voice-Based Concept Understanding Analyser (VBCUA)
 
 This plan outlines the architecture, design, tech stack selection, and step-by-step roadmap to build and deploy the **Voice-Based Concept Understanding Analyser (VBCUA)**. The goal is to build an application that is not only functional but also architected to professional production standards, making it a standout project for your resume.
