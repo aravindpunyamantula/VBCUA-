@@ -61,6 +61,34 @@ The VBCUA system is developed using Python and modern speech processing, semanti
 
 ---
 
+## Modular Architecture & Setup
+
+### Clean Project Structure
+The project is organized into a clean and modular structure to improve maintainability and scalability:
+- **`app.py`**: Streamlit front-end and main application logic.
+- **`audio_utils.py`**: Audio loading, RMS energy & pause ratio extraction, and Matplotlib waveform visualization.
+- **`speech_to_text.py`**: Whisper-based transcription logic with API fallback orchestrations.
+- **`semantic_eval.py`**: Semantic similarity computation using Sentence-BERT (with Scikit-learn TF-IDF fallback).
+- **`scoring_engine.py`**: Understanding score calculation, filler word ratio detection, and qualitative classification.
+- **`report_generator.py`**: Professional PDF report generation (using ReportLab) with embedded waveform.
+
+### Virtual Environment Setup & Installation
+1. Create and activate a dedicated Python virtual environment (e.g., `vbcu_env`) to ensure dependency isolation:
+   ```bash
+   python3 -m venv vbcu_env
+   source vbcu_env/bin/activate
+   ```
+2. Install all required dependencies listed in `requirements.txt`:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Run the Streamlit application:
+   ```bash
+   streamlit run app.py
+   ```
+
+---
+
 ## Development Backlog (Epics & Stories)
 
 ### Epic 1: Environment Setup

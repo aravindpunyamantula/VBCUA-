@@ -8,14 +8,13 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 # Import local modules
-from src.scorer import FILLER_WORDS
+from scoring_engine import FILLER_WORDS, compute_overall_score
 from src.seo_helper import inject_seo_meta
 from src.concept_db import get_all_concepts, get_concept_details, add_new_concept
-from src.audio_processor import extract_audio_features
-from src.transcription import transcribe_audio_groq
-from src.semantic_evaluator import evaluate_concepts_openrouter, generate_concept_ai, generate_concept_groq
-from src.scorer import compute_overall_score
-from src.pdf_generator import generate_pdf_report
+from audio_utils import extract_audio_features, save_waveform
+from speech_to_text import transcribe_audio_groq
+from semantic_eval import evaluate_concepts_openrouter, generate_concept_ai, generate_concept_groq
+from report_generator import generate_pdf_report
 
 # 1. Page Config & SEO Setup
 inject_seo_meta(
@@ -514,9 +513,11 @@ if audio_file is not None:
                     groq_api_key=groq_api_key
                 )
                 
-                # 4. Score Calculation
+                # 4. Score Calculation & Waveform Generation
+                waveform_img_path = save_waveform(temp_audio_path)
                 report_data = compute_overall_score(semantic_results, audio_metrics, transcript_text)
                 report_data["transcript"] = transcript_text
+                report_data["waveform_img"] = waveform_img_path
                 
                 # Store report details in session state
                 st.session_state["evaluation_results"] = report_data
@@ -647,6 +648,13 @@ if "evaluation_results" in st.session_state:
         st.subheader("Improvement Recommendations")
         for tip in results["delivery_tips"]:
             st.write(f"• {tip}")
+            
+        # Waveform Visualization
+        waveform_img = results.get("waveform_img")
+        if waveform_img and os.path.exists(waveform_img):
+            st.write("---")
+            st.subheader("Speech Waveform Visualisation")
+            st.image(waveform_img, use_column_width=True)
             
     with tab3:
         st.subheader("Highlighted Explanation Transcript")

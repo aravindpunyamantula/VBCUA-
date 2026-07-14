@@ -8,3 +8,8 @@ reportlab>=4.1.0
 numpy>=1.24.0
 matplotlib>=3.7.0
 pydub>=0.25.1
+openai-whisper
+sentence-transformers
+torch
+nltk
+audioread

@@ -15,3 +15,9 @@ __pycache__/
 
 # Streamlit config / credentials
 .streamlit/secrets.toml
+
+# Local environment and temporary files
+.env
+*.png
+temp_waveform.png
+
