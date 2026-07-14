@@ -1,4 +1,3 @@
-# High contrast button
 import os
 import re
 import tempfile
