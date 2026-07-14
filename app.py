@@ -265,9 +265,9 @@ def update_loading_state(placeholder, step1_status, step2_status, step3_status):
         f'<span>Performing Speech & Concept Analysis</span>'
         f'</div>'
         f'<div class="loading-steps">'
-        f'{get_step_html("Acoustic Feature Extraction (Librosa)", "fa-waveform-lines", step1_status)}'
-        f'{get_step_html("Speech-to-Text Transcription (Groq Whisper)", "fa-quote-left", step2_status)}'
-        f'{get_step_html("Conceptual Grading & Evaluation (AI LLM)", "fa-brain", step3_status)}'
+        f'{get_step_html("Analyzing Voice Quality & Fluency", "fa-waveform-lines", step1_status)}'
+        f'{get_step_html("Transcribing Speech to Text", "fa-quote-left", step2_status)}'
+        f'{get_step_html("Evaluating Conceptual Understanding", "fa-brain", step3_status)}'
         f'</div>'
         f'</div>'
     )
