@@ -1,4 +1,3 @@
-# Refactored layout styling on July 13
 import os
 import logging
 from reportlab.lib.pagesizes import letter

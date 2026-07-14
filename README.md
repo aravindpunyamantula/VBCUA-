@@ -1,4 +1,3 @@
-# Updated July 13
 # Voice-Based Concept Understanding Analyser (VBCUA)
 
 VBCUA is an AI-powered technical assessment tool designed to evaluate how effectively users explain conceptual topics through spoken speech. The platform combines serverless speech transcription, LLM-based semantic reasoning, and audio signal processing to gauge both the depth of conceptual understanding and oral delivery fluency.
