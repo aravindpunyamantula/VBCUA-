@@ -1,4 +1,4 @@
-# Style adjustments
+# Refactored theme
 import os
 import re
 import tempfile
