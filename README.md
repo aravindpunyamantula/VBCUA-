@@ -1,122 +1,84 @@
 # Voice-Based Concept Understanding Analyser (VBCUA)
 
-VBCUA is an AI-powered technical assessment tool designed to evaluate how effectively users explain conceptual topics through spoken speech. The platform combines serverless speech transcription, LLM-based semantic reasoning, and audio signal processing to gauge both the depth of conceptual understanding and oral delivery fluency.
-
-## 🚀 Key Features
-
-* **Serverless Transcription**: Leverages the **Groq Whisper-large-v3 API** to transcribe speech into text in milliseconds.
-* **Semantic Concept Audit**: Evaluates the transcript against reference topics using **OpenRouter (Free Models)** to verify target key points covered, providing detailed qualitative feedback.
-* **Speech Fluency Analytics**: Employs **Librosa** to measure signal features locally:
-  * **Pacing**: Calculates Words Per Minute (WPM).
-  * **Filler words**: Counts verbal hesitation marks (like "um", "uh", "like") and highlights them.
-  * **Silence pauses**: Identifies pause intervals and pause-to-speech ratio.
-  * **Energy Profile**: Calculates Root Mean Square (RMS) energy to reflect speaking confidence.
-* **Premium Light Theme**: Designed with a clean, executive-level Light theme (slate/white backgrounds, crisp charcoal fonts) following professional design standards.
-* **Technical SEO Integration**: Injects custom HTML head metadata (Meta descriptions, OpenGraph headers, and Schema.org JSON-LD structures) to optimize indexability.
-* **PDF Report Generation**: Exports structured, print-ready performance reports using ReportLab.
-* **Zero Cost / 512MB RAM Optimization**: Fully optimized to run on **Render's Free Tier** (512MB RAM limit) by offloading large model inference to external free API layers.
+## System Purpose
+The Voice-Based Concept Understanding Analyser (VBCUA) is a professional technical assessment tool designed to evaluate verbal explanations of technical concepts. The system supports:
+- Audio uploads (WAV, MP3, M4A, AAC) and live voice recordings.
+- Speech-to-text transcription with robust model fallbacks.
+- Semantic analysis of user explanations compared to reference technical concepts.
+- Speech diagnostics, voice quality feature extraction, and fluency scoring.
+- Comprehensive, downloadable evaluation reports and dynamic session tracking.
 
 ---
 
-## 🛠️ Tech Stack
+## Core Architecture & ER Diagram
 
-* **Frontend & Backend**: Streamlit (Python)
-* **Audio Processing**: Librosa, SoundFile, PyDub
-* **Speech-to-Text**: Groq Cloud API (`whisper-large-v3`)
-* **Evaluation Model**: OpenRouter API (`google/gemini-2.5-flash:free` or `meta-llama/llama-3.1-8b-instruct:free`)
-* **PDF Report**: ReportLab
-* **Containerization**: Docker / Dockerfile
+```mermaid
+erDiagram
+    USER ||--o{ AUDIO_FILE : uploads
+    USER ||--o{ SESSION : belongs_to
+    AUDIO_FILE ||--|| TRANSCRIPT : generates
+    AUDIO_FILE ||--|| AUDIO_FEATURE : "used in"
+    AUDIO_FILE ||--o{ EVALUATION_RESULT : "evaluated as"
+    REFERENCE_CONCEPT ||--o{ EVALUATION_RESULT : "evaluated against"
+    TRANSCRIPT ||--|| FILLER_WORD_STATS : "analyzed for"
+    TRANSCRIPT ||--|| SEMANTIC_SIMILARITY : "compared with"
+    REFERENCE_CONCEPT ||--o{ SEMANTIC_SIMILARITY : "compared with"
+    EVALUATION_RESULT ||--|| REPORT : generates
+    AUDIO_FEATURE ||--|| REPORT : generates
+    SESSION ||--o{ REPORT : tracks
+```
+
+### Main Entities
+1. **User**: Represents the individuals uploading explanations or configuring assessments.
+2. **Audio File**: The captured voice recording being processed.
+3. **Transcript**: The text transcription produced from the audio file.
+4. **Audio Feature**: Acoustic features (pause ratio, energy, loudness) extracted from the audio.
+5. **Reference Concept**: The target technical concept with ideal explanations and coverage points.
+6. **Semantic Similarity**: The calculated semantic closeness score between the transcript and reference concept.
+7. **Evaluation Result**: The final computed scoring metrics and understanding levels.
+8. **Report**: The exported report (e.g. PDF) summarizing speech statistics and conceptual understanding.
+9. **Session**: Tracks user session interactions and evaluation runs.
+
+### Key Relationships
+- **Users** upload **Audio Files** and initiate **Sessions**.
+- An **Audio File** generates a **Transcript** and **Audio Features**.
+- The **Transcript** is compared against a **Reference Concept** to calculate **Semantic Similarity** and **Filler Word Stats**.
+- Both the **Audio Features** and **Semantic Similarity** determine the **Evaluation Result** and generate a final downloadable **Report**.
 
 ---
 
-## 📁 Directory Structure
+## Technical Stack & References
+The VBCUA system is developed using Python and modern speech processing, semantic analysis, web application development, and report generation packages.
 
-```text
-voice-based-concept-analyzer/
-│
-├── app.py                      # Streamlit UI dashboard and entrypoint
-├── requirements.txt            # Python environment dependencies
-├── Dockerfile                  # Container definition for production deployment
-├── plan.md                     # High-level & low-level design document
-├── .env.template               # Template configuration for API credentials
-│
-├── src/                        # Platform Core Source Code
-│   ├── __init__.py
-│   ├── transcription.py        # Groq Whisper client integration
-│   ├── semantic_evaluator.py   # OpenRouter LLM grading engine
-│   ├── audio_processor.py      # Librosa DSP audio extractor
-│   ├── scorer.py               # Scoring engine and feedback formulator
-│   ├── pdf_generator.py        # ReportLab PDF design and generation
-│   ├── concept_db.py           # Predefined reference concepts management
-│   └── seo_helper.py           # Head meta-tag injector for Streamlit SEO
-│
-└── data/                       # Predefined reference definitions storage
-    └── concepts.json           # technical definitions database
-```
+- **Python**: [Download Page](https://www.python.org/downloads/) - Core runtime.
+- **FastAPI**: [Documentation](https://fastapi.tiangolo.com/) - Backend API engine (routing and validation).
+- **Streamlit**: [Documentation](https://docs.streamlit.io/) - Web UI presentation layer.
+- **Librosa**: [Documentation](https://librosa.org/doc/latest/index.html) - Audio feature extraction & acoustic analysis.
+- **Whisper**: [GitHub Repository](https://github.com/openai/whisper) - Speech-to-text translation model.
+- **Sentence-BERT**: [Documentation](https://www.sbert.net/docs/) - Semantic similarity computation.
+- **ReportLab**: [User Guide](https://www.reportlab.com/docs/reportlab-userguide.pdf) - PDF document generation engine.
+- **Visual Studio Code**: [Homepage](https://code.visualstudio.com/) - Primary development workspace.
 
 ---
 
-## ⚙️ Local Development Setup
+## Development Backlog (Epics & Stories)
 
-### 1. Prerequisites
-Ensure you have Python 3.9+ and `ffmpeg` installed on your machine.
-* **Ubuntu/Debian**: `sudo apt install ffmpeg`
-* **macOS**: `brew install ffmpeg`
-* **Windows**: Download from the official website and add to PATH.
+### Epic 1: Environment Setup
+- **Story 1**: Python Environment and Dependency Installation
+- **Story 2**: Project Structure Initialization
+- **Story 3**: Streamlit Application Initialization
 
-### 2. Installation
-Clone the repository, initialize a virtual environment, and install dependencies:
-```bash
-# Clone the repository
-git clone <your-repo-link>
-cd voice-based-concept-analyzer
+### Epic 2: Core Engine Development
+- **Story 1**: Speech-to-Text Module Development (Whisper fallback chains)
+- **Story 2**: Semantic Understanding and Similarity Engine Development (LLM + S-BERT fallback)
+- **Story 3**: Audio Feature Extraction and Scoring Engine Development (Librosa diagnostics)
 
-# Setup virtual environment
-python3 -m venv venv
-source venv/bin/activate
+### Epic 3: UI Development
+- **Story 1**: User Interface Design and Visualization (Slate-Dark / Light responsive design)
+- **Story 2**: Input Handling and Session State Management
+- **Story 3**: Output Rendering and Report Generation (PDF reports)
 
-# Install requirements
-pip install -r requirements.txt
-```
-
-### 3. API Credentials
-Create a `.env` file in the root directory by duplicating the template:
-```bash
-cp .env.template .env
-```
-Fill in the following keys:
-* `GROQ_API_KEY`: Get a free key from the [Groq Console](https://console.groq.com).
-* `OPENROUTER_API_KEY`: Get a free key from [OpenRouter](https://openrouter.ai).
-
-### 4. Run the Platform
-Start the local Streamlit development server:
-```bash
-streamlit run app.py
-```
-Open `http://localhost:8501` in your browser.
-
----
-
-## 🐳 Running with Docker
-
-You can run the entire application inside a container, which packages the code along with its system-level dependency (`ffmpeg`):
-
-```bash
-# Build the Docker image
-docker build -t vbcua .
-
-# Run the container
-docker run -p 8501:8501 --env-file .env vbcua
-```
-
----
-
-## ☁️ Deployment on Render (Free Plan)
-
-To deploy VBCUA on Render:
-1. Create a new **Web Service** on Render pointing to your GitHub repository.
-2. Under **Runtime**, select **Docker**.
-3. Under **Advanced Settings**, add your environment variables:
-   * `GROQ_API_KEY`
-   * `OPENROUTER_API_KEY`
-4. Deploy! Render will automatically read the `Dockerfile` and spin up your service. Because we offload processing to APIs, RAM consumption will remain under 120MB, ensuring 100% stability.
+### Epic 4: Testing & Deployment
+- **Story 1**: Functional Testing and Validation (Theme checks, model failover verification)
+- **Story 2**: Performance Testing and Optimization
+- **Story 3**: Deployment Preparation and Final Review
