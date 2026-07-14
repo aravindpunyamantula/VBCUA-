@@ -1,4 +1,3 @@
-# Refactored comments on July 13
 import os
 import json
 import time
